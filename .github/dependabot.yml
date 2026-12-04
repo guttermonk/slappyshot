@@ -14,6 +14,21 @@ updates:
         update-types:
           - "minor"
           - "patch"
+    # smithay-client-toolkit is held at 0.19, which is the version eframe
+    # already pulls in through winit. That is the whole reason Cargo.toml can
+    # name it and say it costs nothing to compile; winit 0.30 pins 0.19, so any
+    # bump past it puts a second copy of the toolkit in the build, plus
+    # wayland-protocols-misc and wayland-protocols-experimental, for a probe
+    # that uses nothing 0.19 does not already offer. 0.21 also drops every
+    # delegate_* macro but delegate_registry!, so it is source churn as well.
+    # Both update-types, because dependabot has called a 0.x minor either.
+    # Patches within 0.19 still come through. Lift this when eframe follows
+    # winit 0.31, which is still in beta.
+    ignore:
+      - dependency-name: "smithay-client-toolkit"
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
 
   - package-ecosystem: "github-actions"
     directory: "/"
