@@ -315,7 +315,7 @@ jobs:
 
       # x86_64's, specifically. The PKGBUILD is x86_64-only and so is the
       # tarball its checksum is of, and this container is x86_64 besides.
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: slappyshot-packages-x86_64
           path: dist
@@ -446,7 +446,7 @@ jobs:
       # makes that safe -- and why the build job uploads named globs rather
       # than its whole dist directory, the staged man/ being the one path both
       # legs would have written to.
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           pattern: slappyshot-*
           path: dist
