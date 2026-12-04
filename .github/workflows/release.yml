@@ -279,7 +279,7 @@ jobs:
       # staged man/ directory -- harmless in one artifact, a collision once
       # publish merges both architectures' into one directory.
       - name: Upload packages
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: slappyshot-packages-${{ matrix.arch }}
           path: |
@@ -411,7 +411,7 @@ jobs:
       # which worked only while the release already existed by then -- it is
       # created last now, so a `gh release upload` at this point would be
       # uploading to a release that is not there.
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: slappyshot-aur
           path: |
@@ -507,7 +507,7 @@ jobs:
       # a tag would have released, so a run can be checked over without one.
       - name: Upload the release set
         if: github.ref_type != 'tag'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: slappyshot-release-set
           path: dist/*
